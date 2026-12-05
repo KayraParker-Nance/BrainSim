@@ -36,5 +36,5 @@ This represents a collection of neurons
 - Synapses. (n.d.). St-Andrews.Ac.Uk. Retrieved December 4, 2026, from https://www.st-andrews.ac.uk/~wjh/neurosim/TutorialV5_3/Synapses.html#ElectricalSynapses
 - Resting Membrane Potential. (n.d.). Lumenlearning.Com. Retrieved December 4, 2026, from https://courses.lumenlearning.com/wm-biology2/chapter/resting-membrane-potential/
 - Action Potential. (n.d.). Lumenlearning.Com. Retrieved December 4, 2026, from https://courses.lumenlearning.com/wm-biology2/chapter/action-potential/
-
-
+- Tutorial — NetworkX 3.7 documentation. (n.d.). Networkx.Org. Retrieved December 5, 2026, from https://networkx.org/documentation/stable/tutorial.html
+- Interactive network visualizations — pyvis 0.1.3.1 documentation. (n.d.). Readthedocs.Io. Retrieved December 5, 2026, from https://pyvis.readthedocs.io/en/latest/
