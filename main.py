@@ -1,0 +1,188 @@
+from brain import Brain
+import sys
+import json
+
+def main():
+    brains = []
+    while True:
+        print("1. Add brain")
+        print("2. View brains")
+        print("3. Load brain")
+        print("4. Exit")
+        choice = int(input("What would you like to do? "))
+        match choice:
+            case 1:
+                handle_add(brains)
+            case 2:
+                handle_view(brains)
+            case 3:
+                filename = input("File name: ")
+                brains.append(load_brain(filename))
+                print("Loaded from file.")
+            case 4:
+                sys.exit("Goodbye")
+
+def handle_add(brains):
+    name = input("Name: ")
+    coupling = input("Coupling coefficient (d for defualt): ")
+    if(coupling == "d"):
+        brains.append(add_brain(name))
+    else:
+        try:
+            coupling = float(coupling)
+        except ValueError:
+            print("Coupling must be a float")
+            return
+        brains.append(add_brain_coupling(name, coupling))
+    print("Brain added")
+
+def handle_view(brains):
+    while True:
+        for i, brain in enumerate(brains):
+            n = i+1
+            print(str(n) + ".", brain.name)
+        e = len(brains) + 1
+        print(str(e) + ".", "Back to main menu")
+        try:
+            display = int(input("Which brain would you like to open: "))
+        except ValueError:
+            print("Please enter a number")
+            continue
+        if display == e:
+            break
+        brain = brains[display - 1]
+        view_brain(brain)
+
+
+def view_brain(brain):
+    while True:
+        print("1. Add neuron")
+        print("2. Display brain")
+        print("3. Stimulate neuron")
+        print("4. Connect neurons")
+        print("5. Save brain")
+        print("6. Back")
+        try:
+            num = int(input("What would you like to do? "))
+        except ValueError:
+            print("Please enter a number")
+            continue
+        match num:
+            case 1:
+                try:
+                    add_neuron(brain)
+                except ValueError:
+                    continue
+            case 2:
+                brain.display()
+            case 3:
+                name = input("Name: ")
+                try:
+                    potential = int(input("Potential: "))
+                except ValueError:
+                    print("Potential must be a number")
+                    continue
+                brain.stimulate(name, potential)
+            case 4:
+                A = input("Neuron A: ")
+                B = input("Neuron B: ")
+                brain.connect(A, B)
+                print("Connected")
+            case 5:
+                filename = input("File name: ")
+                save_brain(filename, brain)
+                print("Brain saved.")
+            case 6:
+                break
+
+def add_neuron(brain):
+    name = input("Name: ")
+    rmp = input("Resting membrane potential (d for default): ")
+    if(rmp == "d"):
+        rmp = -70
+    else:
+        try:
+            rmp = int(rmp)
+        except ValueError:
+            print("Resting membrane potential must be a number")
+            raise ValueError
+    threshold = input("Threshold (d for default): ")
+    if(threshold == "d"):
+        threshold = -55
+    else:
+        try:
+            threshold = int(threshold)
+        except ValueError:
+            print("Threshold must be a number")
+            raise ValueError
+    peak = input("Peak (d for default): ")
+    if(peak == "d"):
+        peak = 30
+    else:
+        try:
+            peak = int(peak)
+        except ValueError:
+            print("Peak must be a number")
+            raise ValueError
+    try:
+        brain.add_neuron(name, rmp, threshold, peak)
+    except ValueError:
+        print("That name already exists")
+        raise ValueError
+    print("Neuron added")
+
+def add_brain_coupling(name, coupling):
+    return Brain(name, coupling)
+
+def add_brain(name):
+    return Brain(name)
+
+def find_brain(name):
+    for brain in brains:
+        if(brain.name == name):
+            return brain
+
+def load_brain(filename):
+    with open(filename, "r") as file:
+        brain_dict = json.load(file)
+
+    name = brain_dict["name"]
+    coupling = brain_dict["coupling"]
+    neurons = brain_dict["neurons"]
+
+    brain = Brain(name, coupling)
+
+    for neuron in neurons:
+        brain.add_neuron(neuron["name"], neuron["rmp"], neuron["threshold"],neuron["peak"])
+
+    for neuron in neurons:
+        connected = neuron["connected_neurons"]
+        for c in connected:
+            brain.connect(neuron["name"], c)
+
+    return brain
+
+def save_brain(filename, brain):
+    brain_dict = {}
+    brain_dict["name"] = brain.name
+    brain_dict["coupling"] = brain.coupling
+    neurons = []
+
+    for neuron in brain.neurons:
+        neuron_dict = {}
+        neuron_dict["name"] = neuron.name
+        neuron_dict["rmp"] = neuron.rmp
+        neuron_dict["threshold"] = neuron.threshold
+        neuron_dict["peak"] = neuron.peak
+        connected = []
+        for c in neuron.connected_neurons:
+            connected.append(c.name)
+        neuron_dict["connected_neurons"] = connected
+        neurons.append(neuron_dict)
+
+    with open(filename, "w") as file:
+        json.dump(brain_dict, file, indent = 4)
+
+
+if __name__ == "__main__":
+    main()
