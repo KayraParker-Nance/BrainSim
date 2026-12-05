@@ -37,6 +37,10 @@ class Brain:
                 return neuron
         return None
 
+    def reset(self):
+        for neuron in self.neurons:
+            neuron.fired = False
+
     @property
     def name(self):
         return self._name

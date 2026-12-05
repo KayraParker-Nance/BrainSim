@@ -7,6 +7,7 @@ class Neuron:
         self._current = rmp
         self._coupling = coupling
         self._connected_neurons = set()
+        self._fired = False
 
     def stimulate(self, potential: int):
         self.current = self.current + (self.coupling * potential)
@@ -16,7 +17,7 @@ class Neuron:
             self.fire()
 
     def fire(self):
-        print(self.name, "fired")
+        self.fired = True
         for neuron in sorted(self.connected_neurons, key = lambda n: n.name):
             neuron.stimulate(self.peak)
 
@@ -54,3 +55,11 @@ class Neuron:
     @property
     def connected_neurons(self):
         return self._connected_neurons
+
+    @property
+    def fired(self):
+        return self._fired
+
+    @fired.setter
+    def fired(self, new_value):
+        self._fired = new_value

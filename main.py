@@ -78,8 +78,6 @@ def view_brain(brain):
                 except ValueError:
                     continue
             case 2:
-                brain.display()
-
                 G = build_graph(brain)
                 display_graph(G)
             case 3:
@@ -90,6 +88,7 @@ def view_brain(brain):
                     print("Potential must be a number")
                     continue
                 brain.stimulate(name, potential)
+                display_graph(build_graph(brain))
             case 4:
                 A = input("Neuron A: ")
                 B = input("Neuron B: ")
@@ -195,6 +194,12 @@ def build_graph(brain: Brain):
     for neuron in brain.neurons:
         for connected in neuron.connected_neurons:
             G.add_edge(neuron.name, connected.name)
+
+    for neuron in brain.neurons:
+        if(neuron.fired):
+            G.nodes[neuron.name]["color"] = "red"
+        else:
+            G.nodes[neuron.name]["color"] = "blue"
 
     return G
 
