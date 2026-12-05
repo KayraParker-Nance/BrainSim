@@ -1,6 +1,10 @@
 from brain import Brain
 import sys
 import json
+import networkx as nx
+import pyvis
+import pathlib
+import webbrowser
 
 def main():
     brains = []
@@ -75,6 +79,9 @@ def view_brain(brain):
                     continue
             case 2:
                 brain.display()
+
+                G = build_graph(brain)
+                display_graph(G)
             case 3:
                 name = input("Name: ")
                 try:
@@ -137,7 +144,7 @@ def add_brain_coupling(name, coupling):
 def add_brain(name):
     return Brain(name)
 
-def find_brain(name):
+def find_brain(name, brains):
     for brain in brains:
         if(brain.name == name):
             return brain
@@ -182,6 +189,21 @@ def save_brain(filename, brain):
 
     with open(filename, "w") as file:
         json.dump(brain_dict, file, indent = 4)
+
+def build_graph(brain: Brain):
+    G = nx.DiGraph()
+    for neuron in brain.neurons:
+        for connected in neuron.connected_neurons:
+            G.add_edge(neuron.name, connected.name)
+
+    return G
+
+def display_graph(G):
+    graph = pyvis.network.Network(directed = True)
+    graph.from_nx(G)
+    graph.write_html("output.html")
+    file_path = pathlib.Path("output.html").resolve().as_uri()
+    webbrowser.open_new_tab(file_path)
 
 
 if __name__ == "__main__":
