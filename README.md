@@ -38,3 +38,6 @@ This represents a collection of neurons
 - Action Potential. (n.d.). Lumenlearning.Com. Retrieved December 4, 2026, from https://courses.lumenlearning.com/wm-biology2/chapter/action-potential/
 - Tutorial — NetworkX 3.7 documentation. (n.d.). Networkx.Org. Retrieved December 5, 2026, from https://networkx.org/documentation/stable/tutorial.html
 - Interactive network visualizations — pyvis 0.1.3.1 documentation. (n.d.). Readthedocs.Io. Retrieved December 5, 2026, from https://pyvis.readthedocs.io/en/latest/
+- GeeksforGeeks. (2021, January 22). How to make HTML files open in Chrome using Python? GeeksforGeeks. https://www.geeksforgeeks.org/python/how-to-make-html-files-open-in-chrome-using-python/
+- pathlib — Object-oriented filesystem paths. (n.d.). Python Documentation. Retrieved December 5, 2026, from https://docs.python.org/3/library/pathlib.html
+
