@@ -29,8 +29,8 @@ This represents a collection of neurons
 
 ## TODO
 - Error handling
-- Pretty display using networkx and pyvis
 - Tests
+- Clean up code
 
 ## Resources
 - Synapses. (n.d.). St-Andrews.Ac.Uk. Retrieved December 4, 2026, from https://www.st-andrews.ac.uk/~wjh/neurosim/TutorialV5_3/Synapses.html#ElectricalSynapses
