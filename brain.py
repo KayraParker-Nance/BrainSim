@@ -6,6 +6,12 @@ class Brain:
         self._neurons = set()
         self._coupling = coupling
 
+    def __eq__(self, value):
+        if isinstance(value, Brain):
+            if self.name == value.name and self.coupling == value.coupling and self.neurons == value.neurons:
+                return True
+        return False
+
     def add_neuron(self, name: str, rmp: int = -70, threshold: int = -55, peak:int = 30) -> None:
         if(self.find(name) != None):
             raise ValueError("Name must be unique")
