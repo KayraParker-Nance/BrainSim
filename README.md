@@ -27,9 +27,6 @@ This represents a collection of neurons
 - `display()`: Displays all neurons and their connections
 - `find()`: Returns a neuron given its name
 
-## TODO
-- Tests
-
 ## Resources
 - Synapses. (n.d.). St-Andrews.Ac.Uk. Retrieved December 4, 2026, from https://www.st-andrews.ac.uk/~wjh/neurosim/TutorialV5_3/Synapses.html#ElectricalSynapses
 - Resting Membrane Potential. (n.d.). Lumenlearning.Com. Retrieved December 4, 2026, from https://courses.lumenlearning.com/wm-biology2/chapter/resting-membrane-potential/
@@ -38,4 +35,4 @@ This represents a collection of neurons
 - Interactive network visualizations — pyvis 0.1.3.1 documentation. (n.d.). Readthedocs.Io. Retrieved December 5, 2026, from https://pyvis.readthedocs.io/en/latest/
 - GeeksforGeeks. (2021, January 22). How to make HTML files open in Chrome using Python? GeeksforGeeks. https://www.geeksforgeeks.org/python/how-to-make-html-files-open-in-chrome-using-python/
 - pathlib — Object-oriented filesystem paths. (n.d.). Python Documentation. Retrieved December 5, 2026, from https://docs.python.org/3/library/pathlib.html
-
+- GeeksforGeeks. (2020, September 22). Difference between “__eq__” VS “is” VS “==” in Python. GeeksforGeeks. https://www.geeksforgeeks.org/python/difference-between-__eq__-vs-is-vs-in-python/
