@@ -1,6 +1,6 @@
 # Brain Sim
 ## Description:
-A program that simulates a simplified brain. The user can add and connect neurons and choose to stimulate a specific neuron. The program then prints out which other neurons were stimulated. The neurons can be saved to and loaded from file.
+A program that simulates a simplified brain. The user can add and connect neurons and choose to stimulate a specific neuron. The program then displays which other neurons were stimulated. The neurons can be saved to and loaded from file.
 ### Neuron Class
 This class represents a basic neuron and has the following attributes:
 - `name`: A unique identifier for the speficic neuron
@@ -28,9 +28,7 @@ This represents a collection of neurons
 - `find()`: Returns a neuron given its name
 
 ## TODO
-- Error handling
 - Tests
-- Clean up code
 
 ## Resources
 - Synapses. (n.d.). St-Andrews.Ac.Uk. Retrieved December 4, 2026, from https://www.st-andrews.ac.uk/~wjh/neurosim/TutorialV5_3/Synapses.html#ElectricalSynapses
