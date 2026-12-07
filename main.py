@@ -13,7 +13,11 @@ def main():
         print("2. Load brain")
         print("3. View all brains")
         print("4. Exit")
-        choice = int(input("What would you like to do? "))
+        try:
+            choice = int(input("What would you like to do? "))
+        except ValueError:
+            print("Please enter a number")
+            continue
         match choice:
             case 1:
                 handle_add(brains)
@@ -27,6 +31,8 @@ def main():
                 handle_view(brains)
             case 4:
                 sys.exit("Goodbye")
+            case _: 
+                print("Please select an option from the list")
 
 def handle_add(brains: list) -> None:
     name = input("Name: ")
@@ -59,6 +65,9 @@ def handle_view(brains: list) -> None:
             break
         elif display == e+1:
             sys.exit("Goodbye")
+        elif display > e + 1:
+            print("Please select an option from the list")
+            continue
         brain = brains[display - 1]
         view_brain(brain)
 
@@ -113,6 +122,8 @@ def view_brain(brain: Brain) -> None:
                 break
             case 7:
                 sys.exit("Goodbye")
+            case _: 
+                print("Please select an option from the list")
 
 def add_neuron(brain: Brain) -> None:
     name = input("Name: ")
@@ -207,6 +218,8 @@ def save_brain(filename: str, brain: Brain) -> None:
             connected.append(c.name)
         neuron_dict["connected_neurons"] = connected
         neurons.append(neuron_dict)
+
+    brain_dict["neurons"] = neurons
 
     with open(filename, "w") as file:
         json.dump(brain_dict, file, indent = 4)
