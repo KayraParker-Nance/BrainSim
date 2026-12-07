@@ -26,7 +26,7 @@ def main():
             case 4:
                 sys.exit("Goodbye")
 
-def handle_add(brains):
+def handle_add(brains: list) -> None:
     name = input("Name: ")
     coupling = input("Coupling coefficient (d for defualt): ")
     if(coupling == "d"):
@@ -40,7 +40,7 @@ def handle_add(brains):
         brains.append(add_brain_coupling(name, coupling))
     print("Brain added")
 
-def handle_view(brains):
+def handle_view(brains: list) -> None:
     while True:
         for i, brain in enumerate(brains):
             n = i+1
@@ -58,7 +58,7 @@ def handle_view(brains):
         view_brain(brain)
 
 
-def view_brain(brain):
+def view_brain(brain: Brain) -> None:
     while True:
         print("1. Add neuron")
         print("2. Display brain")
@@ -101,7 +101,7 @@ def view_brain(brain):
             case 6:
                 break
 
-def add_neuron(brain):
+def add_neuron(brain: Brain) -> None:
     name = input("Name: ")
     rmp = input("Resting membrane potential (d for default): ")
     if(rmp == "d"):
@@ -137,18 +137,18 @@ def add_neuron(brain):
         raise ValueError
     print("Neuron added")
 
-def add_brain_coupling(name, coupling):
+def add_brain_coupling(name: str, coupling: float) -> Brain:
     return Brain(name, coupling)
 
-def add_brain(name):
+def add_brain(name: str) -> Brain:
     return Brain(name)
 
-def find_brain(name, brains):
+def find_brain(name: str, brains: list) -> Brain:
     for brain in brains:
         if(brain.name == name):
             return brain
 
-def load_brain(filename):
+def load_brain(filename: str) -> Brain:
     with open(filename, "r") as file:
         brain_dict = json.load(file)
 
@@ -168,7 +168,7 @@ def load_brain(filename):
 
     return brain
 
-def save_brain(filename, brain):
+def save_brain(filename: str, brain: Brain) -> None:
     brain_dict = {}
     brain_dict["name"] = brain.name
     brain_dict["coupling"] = brain.coupling
@@ -189,7 +189,7 @@ def save_brain(filename, brain):
     with open(filename, "w") as file:
         json.dump(brain_dict, file, indent = 4)
 
-def build_graph(brain: Brain):
+def build_graph(brain: Brain) -> nx.Graph:
     G = nx.DiGraph()
     for neuron in brain.neurons:
         for connected in neuron.connected_neurons:
@@ -203,7 +203,7 @@ def build_graph(brain: Brain):
 
     return G
 
-def display_graph(G):
+def display_graph(G: nx.Graph) -> None:
     graph = pyvis.network.Network(directed = True)
     graph.from_nx(G)
     graph.write_html("output.html")
