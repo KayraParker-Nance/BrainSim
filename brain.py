@@ -17,6 +17,9 @@ class Brain:
         neuron_A = self.find(A)
         neuron_B = self.find(B)
 
+        if(neuron_A == None or neuron_B == None):
+            raise ValueError
+
         neuron_A.add_connected(neuron_B)
 
     def stimulate(self, name: str, potential: int) -> None:

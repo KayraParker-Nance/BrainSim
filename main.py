@@ -10,19 +10,21 @@ def main():
     brains = []
     while True:
         print("1. Add brain")
-        print("2. View brains")
-        print("3. Load brain")
+        print("2. Load brain")
+        print("3. View all brains")
         print("4. Exit")
         choice = int(input("What would you like to do? "))
         match choice:
             case 1:
                 handle_add(brains)
             case 2:
-                handle_view(brains)
-            case 3:
                 filename = input("File name: ")
-                brains.append(load_brain(filename))
-                print("Loaded from file.")
+                brain = load_brain(filename)
+                if(brain != None):
+                    brains.append(brain)
+                    print("Loaded from file.")
+            case 3:
+                handle_view(brains)
             case 4:
                 sys.exit("Goodbye")
 
@@ -47,6 +49,7 @@ def handle_view(brains: list) -> None:
             print(str(n) + ".", brain.name)
         e = len(brains) + 1
         print(str(e) + ".", "Back to main menu")
+        print(str(e+1) + ".", "Exit")
         try:
             display = int(input("Which brain would you like to open: "))
         except ValueError:
@@ -54,18 +57,21 @@ def handle_view(brains: list) -> None:
             continue
         if display == e:
             break
+        elif display == e+1:
+            sys.exit("Goodbye")
         brain = brains[display - 1]
         view_brain(brain)
 
 
 def view_brain(brain: Brain) -> None:
     while True:
-        print("1. Add neuron")
-        print("2. Display brain")
+        print("1. Display brain")
+        print("2. Add neuron")
         print("3. Stimulate neuron")
         print("4. Connect neurons")
         print("5. Save brain")
         print("6. Back")
+        print("7. Exit")
         try:
             num = int(input("What would you like to do? "))
         except ValueError:
@@ -73,13 +79,14 @@ def view_brain(brain: Brain) -> None:
             continue
         match num:
             case 1:
+                print("Displaying...")
+                G = build_graph(brain)
+                display_graph(G)
+            case 2:
                 try:
                     add_neuron(brain)
                 except ValueError:
                     continue
-            case 2:
-                G = build_graph(brain)
-                display_graph(G)
             case 3:
                 name = input("Name: ")
                 try:
@@ -88,18 +95,24 @@ def view_brain(brain: Brain) -> None:
                     print("Potential must be a number")
                     continue
                 brain.stimulate(name, potential)
+                print("Displaying....")
                 display_graph(build_graph(brain))
             case 4:
                 A = input("Neuron A: ")
                 B = input("Neuron B: ")
-                brain.connect(A, B)
-                print("Connected")
+                try:
+                    brain.connect(A, B)
+                    print("Connected")
+                except ValueError:
+                    print("Name does not exist")
             case 5:
                 filename = input("File name: ")
                 save_brain(filename, brain)
                 print("Brain saved.")
             case 6:
                 break
+            case 7:
+                sys.exit("Goodbye")
 
 def add_neuron(brain: Brain) -> None:
     name = input("Name: ")
@@ -147,10 +160,15 @@ def find_brain(name: str, brains: list) -> Brain:
     for brain in brains:
         if(brain.name == name):
             return brain
+    return None
 
 def load_brain(filename: str) -> Brain:
-    with open(filename, "r") as file:
-        brain_dict = json.load(file)
+    try:
+        with open(filename, "r") as file:
+            brain_dict = json.load(file)
+    except FileNotFoundError:
+        print("File not found.")
+        return None
 
     name = brain_dict["name"]
     coupling = brain_dict["coupling"]
@@ -164,7 +182,11 @@ def load_brain(filename: str) -> Brain:
     for neuron in neurons:
         connected = neuron["connected_neurons"]
         for c in connected:
-            brain.connect(neuron["name"], c)
+            try:
+                brain.connect(neuron["name"], c)
+            except ValueError:
+                print("Invalid format")
+                return None
 
     return brain
 
