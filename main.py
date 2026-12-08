@@ -103,9 +103,12 @@ def view_brain(brain: Brain) -> None:
                 except ValueError:
                     print("Potential must be a number")
                     continue
-                brain.stimulate(name, potential)
-                print("Displaying....")
-                display_graph(build_graph(brain))
+                try:
+                    brain.stimulate(name, potential)
+                    print("Displaying....")
+                    display_graph(build_graph(brain))
+                except ValueError:
+                    print("Neuron does not exists")
             case 4:
                 A = input("Neuron A: ")
                 B = input("Neuron B: ")

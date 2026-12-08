@@ -30,6 +30,8 @@ class Brain:
 
     def stimulate(self, name: str, potential: int) -> None:
         neuron = self.find(name)
+        if neuron == None:
+            raise ValueError
         neuron.stimulate(potential)
 
     def display(self) -> None:
