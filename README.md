@@ -1,6 +1,6 @@
 # Brain Sim
 ## Description:
-BrainSim is a program that simulates a simplified brain. It allows the user to create multiple brains with different characteristics to compare the effects. The user can add neurons to each brain and connect neurons to one another. Neuron characteristics can also be specified and affect whether the neuron can be stimulated by a given potential. The user can then choose to stimulate a specific neuron to see the effect on the brain. The program then displays which neurons fired because of the stimulation. The brains can be saved as JSON files and loaded for later usage.
+BrainSim is a program that simulates a simplified brain. It allows the user to create multiple brains with different characteristics and compare the effects. The user can add neurons to each brain and connect neurons to one another. Neuron characteristics can also be specified and affect whether the neuron can be stimulated by a given potential. The user can then choose to stimulate a specific neuron to see the effect on the brain as a whole. The program displays which neurons fired because of the stimulation using an html file. The brains can be saved as JSON files and loaded for later usage.
 ### Neuron Class
 This class represents a basic neuron and has the following attributes:
 - `name`: A unique identifier for the specific neuron
