@@ -232,19 +232,19 @@ def build_graph(brain: Brain) -> nx.Graph:
     G = nx.DiGraph()
     for neuron in brain.neurons:
         for connected in neuron.connected_neurons:
-            G.add_edge(neuron.name, connected.name)
-
-    for neuron in brain.neurons:
-        if(neuron.fired):
-            G.nodes[neuron.name]["color"] = "red"
-        else:
-            G.nodes[neuron.name]["color"] = "blue"
+            G.add_edge(neuron, connected)
 
     return G
 
 def display_graph(G: nx.Graph) -> None:
     graph = pyvis.network.Network(directed = True)
-    graph.from_nx(G)
+
+    for node in G.nodes():
+        graph.add_node(node.name, label=node.name, title=f"RMP: {node.rmp}, Threshold: {node.threshold}, Peak: {node.peak}, Coupling: {node.coupling}", color="red" if node.fired == True else "blue")
+
+    for node, connected in G.edges():
+        graph.add_edge(node.name, connected.name)
+    
     graph.write_html("output.html")
     file_path = pathlib.Path("output.html").resolve().as_uri()
     webbrowser.open_new_tab(file_path)
