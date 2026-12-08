@@ -107,6 +107,7 @@ def view_brain(brain: Brain) -> None:
                     brain.stimulate(name, potential)
                     print("Displaying....")
                     display_graph(build_graph(brain))
+                    brain.reset()
                 except ValueError:
                     print("Neuron does not exists")
             case 4:
