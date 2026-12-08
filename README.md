@@ -1,17 +1,18 @@
 # Brain Sim
 ## Description:
-A program that simulates a simplified brain. The user can add and connect neurons and choose to stimulate a specific neuron. The program then displays which other neurons were stimulated. The neurons can be saved to and loaded from file.
+BrainSim is a program that simulates a simplified brain. It allows the user to create multiple brains with different characteristics to compare the effects. The user can add neurons to each brain and connect neurons to one another. Neuron characteristics can also be specified and affect whether the neuron can be stimulated by a given potential. The user can then choose to stimulate a specific neuron to see the effect on the brain. The program then displays which neurons fired because of the stimulation. The brains can be saved as JSON files and loaded for later usage.
 ### Neuron Class
 This class represents a basic neuron and has the following attributes:
-- `name`: A unique identifier for the speficic neuron
-- `rmp`: This is the neurons resting membrane potential and the baseline it returns to after fireing. Set by default to -70 mV
+- `name`: A unique identifier for the specific neuron
+- `rmp`: This is the neurons resting membrane potential and the baseline it returns to after firing. By default, it is set to -70 mV
 - `threshold`: This is the membrane potential that needs to be reached for the neuron to fire. Set by default to -55 mV
-- `peak`: The membrane protential reached after the neuron fires. This is what is passed the the surrounding neurons stimulate method. Set by defualt to 30 mV
-- `current`: This is the current potential across the neurons membrane
-- `coupling`: The coefficient representing how much membrane potetial is transferred across the synapse. Set by default to 10%
-- `connected_neurons`: A list of all neurons connected to the axons of the current neuron. These are the neurons that should be stimulated if the current neuron fires.
-- `stimulate(potential)`: Adds to the current potential
-- `fire()`: Executes when the threshold is reached, stimulates connected neurons and prints that the neuron has fired
+- `peak`: The membrane potential reached after the neuron fires. This is what is passed the surrounding neurons stimulate method. Set by default to 30 mV
+- `current`: This is the current potential across the neuron’s membrane
+- `coupling`: The coefficient representing how much membrane potential is transferred across the synapse. Set by default to 70%
+- `connected_neurons`: A list of all neurons connected to the current neuron. These are the neurons that should be stimulated if the current neuron fires.
+- `fired`: A Boolean value indicating if a neuron has fired in the current simulation. This is used to decide the neurons colour when displaying.
+- `stimulate(potential)`: Adds to the current potential and checks if the threshold has been reached. If the threshold is reached the neuron fires.
+- `fire()`: Executes when the threshold is reached, stimulates connected neurons and sets fired to true.
 - `add_connected(neuron)`: Adds a connected neuron
 
 For simplicity all synapses will be assumed to be electric synapses with the same coupling coefficient (set through the brain class)
@@ -20,12 +21,13 @@ For simplicity all synapses will be assumed to be electric synapses with the sam
 This represents a collection of neurons
 - `name`: The brains name
 - `neurons`: A list of all neurons contained in the brain
-- `coupling`: The default coupling to apply to all neurons
+- `coupling`: The default coupling coefficient to apply to all neurons
 - `add_neuron(name, rmp, threshold, peak)`: Adds a neuron to the list and checks that it has a unique name. Raises a value error if the name already exists
-- `connect(A, B)`: Adds neuron B to the list of neurons connected to neuron A so that B can be stimulated by A. Where A and B are the names of the neurons
-- `stimulate(name, potential)`: Stimulates a specific neuron with a given potential
+- `connect(A, B)`: Adds neuron B to the list of neurons connected to neuron A so that B can be stimulated by neuron A. Where A and B are the names of the neurons. Raises a Value Error if either neuron does not exist.
+- `stimulate(name, potential)`: Stimulates a specific neuron with a given potential. Raises a Value Error if the neuron does not exist.
 - `display()`: Displays all neurons and their connections
-- `find()`: Returns a neuron given its name
+- `find()`: Returns a neuron given its name or None if the neuron does not exist
+- `reset()`: Resets the fired attribute of all neurons to false after a simulation has been run
 
 ## Resources
 - Synapses. (n.d.). St-Andrews.Ac.Uk. Retrieved December 4, 2026, from https://www.st-andrews.ac.uk/~wjh/neurosim/TutorialV5_3/Synapses.html#ElectricalSynapses
